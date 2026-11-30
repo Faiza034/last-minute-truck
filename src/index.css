@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* Light theme. Grays and amber are taken from the logo (steel, charcoal, amber). */
+@theme {
+  --color-paper: #f1f2f4;     /* page background */
+  --color-card: #ffffff;      /* cards */
+  --color-soft: #e6e8ec;      /* soft gray panels */
+  --color-line: #d2d6dc;      /* borders */
+  --color-ink: #16181c;       /* dark text and dark surfaces */
+  --color-charcoal: #23262b;  /* dark panels (header menu, footer) */
+  --color-steel: #c9ced5;     /* light steel gray, used on dark surfaces */
+  --color-slate: #454b54;     /* body gray text */
+  --color-muted: #69707a;     /* secondary gray text */
+  --color-amber: #f2a21d;     /* logo amber */
+  --color-amber2: #d98a05;    /* hover amber */
+  --color-amberdk: #9a5b00;   /* amber text on light backgrounds */
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "Barlow", system-ui, Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-paper text-ink font-sans; }
+:focus-visible { outline: 3px solid var(--color-amber); outline-offset: 2px; }

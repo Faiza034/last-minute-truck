@@ -6,25 +6,27 @@ export const BUSINESS = {
   address: "445 Winnipeg St, Regina, SK",
 };
 
-// Category tree. Freightliner has sub-categories; Tires and Axles are separate top-level categories.
+// Category tree. Only "Freightliner parts" has sub-categories.
+// Cascadia windshields, Headlights, Tires and Axles are separate top-level categories.
 export const TREE = [
   {
     slug: "freightliner-parts",
     name: "Freightliner parts",
-    blurb: "Headlights, bumpers, fenders, fairings, radiators and Cascadia windshields with installation, for Freightliner trucks.",
+    blurb: "Headlights, bumpers, fenders, fairings and radiators for Freightliner trucks.",
     children: [
-      { slug: "headlights", name: "Headlights" },
+      { slug: "freightliner-headlights", name: "Headlights" },
       { slug: "bumpers", name: "Bumpers" },
       { slug: "fenders", name: "Fenders" },
       { slug: "fairings", name: "Fairings" },
       { slug: "radiators", name: "Radiators" },
-      { slug: "cascadia-windshields", name: "Cascadia windshields & installation" },
     ],
   },
+  { slug: "cascadia-windshields", name: "Freightliner Cascadia windshields & installation", blurb: "Cascadia windshield glass, with installation available." },
   { slug: "engine-parts", name: "Engine parts", blurb: "Engine components for heavy-duty trucks. Give us your engine model and the part, and we will source it." },
-  { slug: "transmission", name: "Transmission", blurb: "Transmission parts and replacements for heavy-duty trucks." },
   { slug: "custom-hydraulic-hoses", name: "Custom hydraulic hoses", blurb: "Hydraulic hoses made to your length, size and fittings." },
+  { slug: "transmission", name: "Transmission", blurb: "Transmission parts and replacements for heavy-duty trucks." },
   { slug: "truck-bunks", name: "Truck bunks", blurb: "Sleeper bunks for long-haul trucks." },
+  { slug: "headlights", name: "Headlights", blurb: "Headlights for heavy-duty trucks." },
   { slug: "tires", name: "Tires", blurb: "Truck and trailer tires." },
   { slug: "axles", name: "Axles", blurb: "Axles for trucks and trailers." },
 ];
@@ -41,8 +43,8 @@ export const WHY = [
  * Leave price empty to show "Call or WhatsApp for a quote".
  */
 export const PRODUCTS = [
-  { id: "cascadia-headlight", title: "Freightliner Cascadia headlight assembly", category: "headlights", fits: "Freightliner Cascadia", price: "", desc: "Replacement headlight assembly. Send us your truck’s year and side (left or right) and we’ll confirm the match." },
-  { id: "freightliner-headlight-bulb-kit", title: "Freightliner headlight bulb kit", category: "headlights", fits: "Freightliner trucks", price: "", desc: "Replacement bulbs for Freightliner headlights. Tell us your model and year to confirm the bulb type." },
+  { id: "cascadia-headlight", title: "Freightliner Cascadia headlight assembly", category: "freightliner-headlights", fits: "Freightliner Cascadia", price: "", desc: "Replacement headlight assembly. Send us your truck’s year and side (left or right) and we’ll confirm the match." },
+  { id: "freightliner-headlight-bulb-kit", title: "Freightliner headlight bulb kit", category: "freightliner-headlights", fits: "Freightliner trucks", price: "", desc: "Replacement bulbs for Freightliner headlights. Tell us your model and year to confirm the bulb type." },
   { id: "freightliner-chrome-bumper", title: "Freightliner front bumper", category: "bumpers", fits: "Freightliner trucks", price: "", desc: "Front bumper to replace a damaged one. Send a photo of your current bumper and your truck’s year." },
   { id: "freightliner-fender", title: "Freightliner fender", category: "fenders", fits: "Freightliner trucks", price: "", desc: "Replacement fender. Tell us the side and truck model." },
   { id: "freightliner-fairing", title: "Freightliner side fairing", category: "fairings", fits: "Freightliner trucks", price: "", desc: "Side fairing panel. Send the truck’s year and model and we’ll check availability." },
@@ -50,9 +52,10 @@ export const PRODUCTS = [
   { id: "cascadia-windshield", title: "Freightliner Cascadia windshield", category: "cascadia-windshields", fits: "Freightliner Cascadia", price: "", desc: "Cascadia windshield glass. Tell us the year so we can match the correct size." },
   { id: "cascadia-windshield-install", title: "Cascadia windshield installation", category: "cascadia-windshields", fits: "Freightliner Cascadia", price: "", desc: "Installation service for a Cascadia windshield. Contact us to book a time." },
   { id: "engine-parts-request", title: "Engine parts", category: "engine-parts", fits: "Most heavy-duty trucks", price: "", desc: "Tell us the engine make, model and the part you need, and we’ll source it." },
-  { id: "transmission-parts-request", title: "Transmission parts", category: "transmission", fits: "Most heavy-duty trucks", price: "", desc: "Send us your transmission model and the part you need, and we’ll source it." },
   { id: "hydraulic-hose-custom", title: "Custom hydraulic hose", category: "custom-hydraulic-hoses", fits: "Made to order", price: "", desc: "Hose made to your length and fittings. Send the length, diameter and fitting types." },
+  { id: "transmission-parts-request", title: "Transmission parts", category: "transmission", fits: "Most heavy-duty trucks", price: "", desc: "Send us your transmission model and the part you need, and we’ll source it." },
   { id: "truck-bunk", title: "Truck sleeper bunk", category: "truck-bunks", fits: "Most sleeper cabs", price: "", desc: "Sleeper bunk for long-haul trucks. Tell us your cab model and the space you have." },
+  { id: "truck-headlights", title: "Truck headlights", category: "headlights", fits: "Most heavy-duty trucks", price: "", desc: "Headlights for heavy-duty trucks. Tell us your truck’s make, model and year and we’ll find the match." },
   { id: "truck-tires", title: "Truck and trailer tires", category: "tires", fits: "Trucks and trailers", price: "", desc: "Send us the tire size printed on your sidewall and how many you need." },
   { id: "truck-axles", title: "Truck and trailer axles", category: "axles", fits: "Trucks and trailers", price: "", desc: "Tell us the axle type, make and your truck or trailer model." },
 ];

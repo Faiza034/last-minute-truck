@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Zap, ShieldCheck, Clock, MapPin, Phone } from "lucide-react";
 import { BUSINESS, TREE, PRODUCTS } from "../data.js";
-import { btnSolid, btnGhost } from "../components/ui.js";
+import { btnSolid } from "../components/ui.js";
 import { TruckArt, CatIcon, Photo } from "../components/Art.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import RequestForm from "../components/RequestForm.jsx";
@@ -18,31 +18,63 @@ const STEPS = [
   { title: "Get it fast", text: "Pick up in Regina or ask us about shipping to your location." },
 ];
 
+const ghostDark =
+  "inline-block rounded-sm border-2 border-steel px-6 py-3 font-display text-lg font-bold tracking-wide text-white transition-colors hover:border-amber hover:bg-amber/15";
+
 export default function Home() {
   const fl = TREE[0];
   const others = TREE.slice(1);
+  const scrollToShop = () =>
+    document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
+
   return (
     <>
       {/* HERO */}
-      <div className="relative overflow-hidden bg-[radial-gradient(900px_420px_at_85%_10%,#fde3b0,transparent_70%)] pb-16 pt-14">
-        {/* Optional hero photo: put a file at public/images/hero.jpg */}
-        <Photo src={`${import.meta.env.BASE_URL}images/hero.jpg`} className="absolute inset-0 h-full w-full object-cover opacity-20" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2">
-          <div>
-            <p className="mb-3 inline-block rounded-full border border-amber px-3 py-1 text-sm font-semibold text-amberdk">Heavy-duty truck &amp; trailer parts</p>
-            <h1 className="font-display text-5xl font-extrabold uppercase leading-[1.02] sm:text-6xl">Get your truck back on the road, fast.</h1>
-            <p className="mb-6 mt-5 max-w-lg text-lg text-slate">Freightliner Cascadia parts, engine and transmission components, custom hydraulic hoses, tires and axles. Send us the part you need and we will find it.</p>
-            <div className="flex flex-wrap gap-3">
-              <a className={`${btnSolid} inline-flex items-center gap-2`} href={`tel:${BUSINESS.phoneTel}`}><Phone className="h-5 w-5" />Call {BUSINESS.phoneDisplay}</a>
-              <Link className={btnGhost} to="/category/freightliner-parts">Shop Freightliner parts</Link>
+      <section className="relative overflow-hidden bg-black text-white">
+        {/* Amber ring behind the panel, like the dashed circle in the logo */}
+        <div className="pointer-events-none absolute -bottom-24 left-[36%] hidden h-72 w-72 rounded-full border-[18px] border-amber lg:block" />
+
+        {/* Slanted right panel: photo if public/images/hero.jpg exists, otherwise the truck illustration */}
+        <div className="absolute inset-y-0 right-0 hidden w-[58%] overflow-hidden bg-charcoal [clip-path:polygon(20%_0,100%_0,100%_100%,0_100%)] lg:block">
+          <Photo
+            src={`${import.meta.env.BASE_URL}images/hero.jpg`}
+            className="absolute inset-0 h-full w-full object-cover"
+          >
+            <div className="absolute inset-0 flex items-center pl-[20%] pr-6">
+              <TruckArt className="w-full drop-shadow-[0_20px_30px_rgba(0,0,0,.7)]" />
+            </div>
+          </Photo>
+        </div>
+
+        <div className="relative mx-auto max-w-6xl px-5 py-14 lg:py-24">
+          <div className="max-w-xl lg:max-w-[44%]">
+            <p className="font-display text-xl font-bold text-amber sm:text-2xl">
+              Heavy-duty truck &amp; trailer parts
+            </p>
+            <h1 className="mt-2 font-display text-5xl font-extrabold uppercase leading-[1.02] sm:text-6xl">
+              Get your truck back on the road, fast.
+            </h1>
+            <p className="mt-5 text-lg text-steel">
+              Freightliner parts, engine, transmission, custom hydraulic hoses, tires and axles. Tell us the part you need and we’ll find it.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a className={`${btnSolid} inline-flex items-center gap-2`} href={`tel:${BUSINESS.phoneTel}`}>
+                <Phone className="h-5 w-5" />Call {BUSINESS.phoneDisplay}
+              </a>
+              <button type="button" onClick={scrollToShop} className={ghostDark}>
+                Find parts now
+              </button>
             </div>
           </div>
-          <TruckArt className="w-full drop-shadow-[0_20px_30px_rgba(0,0,0,.6)]" />
+
+          {/* Mobile: illustration under the text */}
+          <TruckArt className="mt-10 w-full lg:hidden" />
         </div>
-      </div>
+      </section>
+      <div className="road-stripe" />
 
       {/* TRUST */}
-      <section className="border-y border-line bg-card">
+      <section className="border-b border-line bg-card">
         <div className="mx-auto grid max-w-6xl gap-6 px-5 py-8 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST.map(({ Icon, title, text }) => (
             <div key={title} className="flex gap-3">
@@ -54,7 +86,7 @@ export default function Home() {
       </section>
 
       {/* CATEGORIES */}
-      <section className="mx-auto max-w-6xl px-5 py-16">
+      <section id="shop" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16">
         <h2 className="font-display text-4xl font-bold uppercase sm:text-5xl">Shop by category</h2>
         <p className="mb-8 mt-2 max-w-xl text-muted">Start with Freightliner parts or go straight to the system you are working on.</p>
 

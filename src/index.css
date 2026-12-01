@@ -21,3 +21,12 @@
 html { scroll-behavior: smooth; }
 body { @apply bg-paper text-ink font-sans; }
 :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 2px; }
+/* Dashed amber road line (from the logo) */
+.road-stripe {
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-amber) 0 28px,
+    transparent 28px 52px
+  );
+}

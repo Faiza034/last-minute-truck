@@ -4,7 +4,7 @@ import { Truck, Lightbulb, Shield, Wind, Layers, Thermometer, PanelTop, Cog, Set
 export const ICONS = {
   "freightliner-parts": Truck, headlights: Lightbulb, bumpers: Shield, fenders: Layers, fairings: Wind,
   radiators: Thermometer, "cascadia-windshields": PanelTop, "engine-parts": Cog, transmission: Settings,
-  "custom-hydraulic-hoses": Cable, "truck-bunks": BedDouble, tires: CircleDot, axles: Wrench,
+  "custom-hydraulic-hoses": Cable, "truck-bunks": BedDouble, tires: CircleDot, axles: Wrench,"freightliner-headlights": Lightbulb,
 };
 export const CatIcon = ({ slug, className = "h-8 w-8" }) => {
   const I = ICONS[slug] || Truck;

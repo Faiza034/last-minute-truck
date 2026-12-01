@@ -31,7 +31,7 @@ export default function Layout() {
       <header className="bg-black text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-5 py-2">
           <Link to="/" aria-label={`${BUSINESS.name} home`}>
-            <img src="/logo.jpg" alt={`${BUSINESS.name} logo`} className="h-16 w-auto" />
+            <img src={`${import.meta.env.BASE_URL}logo.jpg`} alt={`${BUSINESS.name} logo`} className="h-16 w-auto" />
           </Link>
           <form onSubmit={go} role="search" className="order-last flex min-w-0 basis-full rounded border-2 border-steel bg-charcoal focus-within:border-amber md:order-none md:basis-auto md:flex-1">
             <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search for a part"

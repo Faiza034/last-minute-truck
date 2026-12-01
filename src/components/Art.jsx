@@ -79,7 +79,7 @@ export function TruckArt({ className = "", label = true }) {
 /** Product / category visual: real photo if provided, else branded illustration with icon. */
 export function Visual({ image, slug, className = "" }) {
   // Uses the product photo if set, otherwise public/images/<category-slug>.jpg if it exists, otherwise the illustration.
-  const src = image || `/images/${slug}.jpg`;
+  const src = image || `${import.meta.env.BASE_URL}images/${slug}.jpg`;
   return (
     <div className={`relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-soft to-card ${className}`}>
       <Photo src={src} alt="" className="absolute inset-0 h-full w-full object-cover">

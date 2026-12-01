@@ -26,7 +26,7 @@ export default function Home() {
       {/* HERO */}
       <div className="relative overflow-hidden bg-[radial-gradient(900px_420px_at_85%_10%,#fde3b0,transparent_70%)] pb-16 pt-14">
         {/* Optional hero photo: put a file at public/images/hero.jpg */}
-        <Photo src="/images/hero.jpg" className="absolute inset-0 h-full w-full object-cover opacity-20" />
+        <Photo src={`${import.meta.env.BASE_URL}images/hero.jpg`} className="absolute inset-0 h-full w-full object-cover opacity-20" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2">
           <div>
             <p className="mb-3 inline-block rounded-full border border-amber px-3 py-1 text-sm font-semibold text-amberdk">Heavy-duty truck &amp; trailer parts</p>

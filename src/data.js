@@ -44,7 +44,7 @@ export const WHY = [
  */
 export const PRODUCTS = [
   { id: "cascadia-headlight", title: "Freightliner Cascadia headlight assembly", category: "freightliner-headlights", fits: "Freightliner Cascadia", price: "", desc: "Replacement headlight assembly. Send us your truck’s year and side (left or right) and we’ll confirm the match." },
-  { id: "freightliner-headlight-bulb-kit", title: "Freightliner headlight bulb kit", category: "freightliner-headlights", fits: "Freightliner trucks", price: "", desc: "Replacement bulbs for Freightliner headlights. Tell us your model and year to confirm the bulb type." },
+  { id: "freightliner-headlight-bulb-kit", title: "Freightliner headlight bulb kit", category: "freightliner-headlights", fits: "Freightliner trucks", price: "", image: "/images/freightliner-headlight-bulb-kit.jpeg", desc: "Replacement bulbs for Freightliner headlights. Tell us your model and year to confirm the bulb type." },
   { id: "freightliner-chrome-bumper", title: "Freightliner front bumper", category: "bumpers", fits: "Freightliner trucks", price: "", desc: "Front bumper to replace a damaged one. Send a photo of your current bumper and your truck’s year." },
   { id: "freightliner-fender", title: "Freightliner fender", category: "fenders", fits: "Freightliner trucks", price: "", desc: "Replacement fender. Tell us the side and truck model." },
   { id: "freightliner-fairing", title: "Freightliner side fairing", category: "fairings", fits: "Freightliner trucks", price: "", desc: "Side fairing panel. Send the truck’s year and model and we’ll check availability." },

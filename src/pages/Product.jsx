@@ -16,7 +16,7 @@ export default function Product() {
         <Link to={`/category/${cat.slug}`} className="hover:text-amberdk">{cat.name}</Link>
       </p>
       <div className="grid gap-10 md:grid-cols-2">
-        <Visual image={p.image} slug={p.category} className="aspect-[4/3] rounded border border-line" />
+        <Visual image={p.image} slug={p.category} className="aspect-4/3 rounded border border-line" />
         <div>
           <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">{p.title}</h1>
           <p className="mt-3 text-muted">Fits: <span className="text-slate">{p.fits}</span></p>

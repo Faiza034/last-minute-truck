@@ -79,7 +79,7 @@ export default function Layout() {
           <form
             onSubmit={go}
             role="search"
-            className="order-last flex min-w-0 basis-full rounded-full border-2 border-steel bg-charcoal pl-4 pr-1 focus-within:border-amber md:order-none md:basis-auto md:flex-1"
+            className="order-last flex min-w-0 basis-full rounded-full border-2 border-steel bg-charcoal pl-4 pr-1 focus-within:border-amber md:order-0 md:basis-auto md:flex-1"
           >
             <input
               value={q}

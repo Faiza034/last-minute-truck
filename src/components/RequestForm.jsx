@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BUSINESS, waLink } from "../data.js";
+import { BUSINESS, waLink, mapEmbedUrl, mapOpenUrl, mapDirectionsUrl } from "../data.js";
 import { btnSolid, btnGhost } from "./ui.js";
 
 export default function RequestForm({ initialPart = "" }) {
@@ -28,8 +28,21 @@ export default function RequestForm({ initialPart = "" }) {
         <p className="mb-4"><strong className="text-ink">Address</strong><br />{BUSINESS.address}</p>
         <p className="mb-4"><strong className="text-ink">Phone and WhatsApp</strong><br /><a href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a></p>
         <p className="mb-5">Send the part name, your truck’s year and model, and a photo if you have one. We’ll reply with availability and price.</p>
-        <a className={btnGhost} target="_blank" rel="noopener noreferrer"
-          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS.address)}`}>Get directions</a>
+
+        <div className="mb-4 overflow-hidden rounded border border-line">
+          <iframe
+            title={`Map to ${BUSINESS.name}`}
+            src={mapEmbedUrl}
+            className="h-64 w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <a className={btnSolid} target="_blank" rel="noopener noreferrer" href={mapDirectionsUrl}>Get directions</a>
+          <a className={btnGhost} target="_blank" rel="noopener noreferrer" href={mapOpenUrl}>Open in Google Maps</a>
+        </div>
       </div>
     </section>
   );

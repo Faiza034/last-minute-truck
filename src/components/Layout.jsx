@@ -1,14 +1,24 @@
 import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, Search, Phone, Home, MessageCircle } from "lucide-react";
-import { BUSINESS, waLink } from "../data.js";
-
+import {
+  Menu,
+  X,
+  Search,
+  Phone,
+  Home,
+  MessageCircle,
+  ChevronDown,
+} from "lucide-react";
+import { BUSINESS, TREE, waLink } from "../data.js";
+import { CatIcon } from "./Art.jsx";
 
 export default function Layout() {
   const nav = useNavigate();
   const { pathname } = useLocation();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
+  const [shopOpen, setShopOpen] = useState(true);
+  const [subOpen, setSubOpen] = useState(null);
 
   // New page: scroll to top and close the drawer
   useEffect(() => {
@@ -163,6 +173,73 @@ export default function Layout() {
             <Link to="/" onClick={close} className={row(pathname === "/")}>
               <Home size={20} className="text-amber" /> Home
             </Link>
+
+            {/* SHOP BY CATEGORY */}
+            <button
+              type="button"
+              onClick={() => setShopOpen(!shopOpen)}
+              aria-expanded={shopOpen}
+              className="mt-1 flex w-full items-center justify-between rounded px-3 py-2.5 font-medium text-white transition-colors hover:bg-white/10"
+            >
+              <span>Shop by category</span>
+              <ChevronDown
+                size={18}
+                className={`text-amber transition-transform ${shopOpen ? "rotate-180" : ""}`}
+              />
+            </button>
+
+            {shopOpen && (
+              <ul className="mt-1 space-y-0.5">
+                {TREE.map((c) => {
+                  const hasKids = c.children?.length > 0;
+                  const expanded = subOpen === c.slug;
+                  return (
+                    <li key={c.slug}>
+                      <div className="flex items-center">
+                        <Link
+                          to={`/category/${c.slug}`}
+                          onClick={close}
+                          className={`${row(pathname === `/category/${c.slug}`)} flex-1 pl-6`}
+                        >
+                          <CatIcon slug={c.slug} className="h-5 w-5 text-amber" />
+                          {c.name}
+                        </Link>
+                        {hasKids && (
+                          <button
+                            type="button"
+                            aria-label={`Show ${c.name} sub-categories`}
+                            aria-expanded={expanded}
+                            onClick={() => setSubOpen(expanded ? null : c.slug)}
+                            className="rounded p-2.5 text-steel hover:bg-white/10"
+                          >
+                            <ChevronDown
+                              size={16}
+                              className={`transition-transform ${expanded ? "rotate-180" : ""}`}
+                            />
+                          </button>
+                        )}
+                      </div>
+
+                      {hasKids && expanded && (
+                        <ul className="ml-12 border-l border-white/15">
+                          {c.children.map((s) => (
+                            <li key={s.slug}>
+                              <Link
+                                to={`/category/${s.slug}`}
+                                onClick={close}
+                                className="block px-4 py-2 text-sm text-steel transition-colors hover:text-amber"
+                              >
+                                {s.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </nav>
 
           <div className="space-y-2 border-t border-white/10 p-4">

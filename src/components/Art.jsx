@@ -1,8 +1,29 @@
 import { useState, useEffect } from "react";
-import { Truck, Lightbulb, Shield, Wind, Layers, Thermometer, PanelTop, Cog, Settings, Cable, BedDouble, CircleDot, Wrench } from "lucide-react";
+import { Truck, Shield, Wind, Layers, Thermometer, PanelTop, Cog, Settings, Cable, BedDouble, CircleDot, Wrench } from "lucide-react";
+
+/** Custom icon: a truck headlight assembly (housing, turn-signal block, projector lens, LED strip). */
+export const HeadlightIcon = ({ className = "h-8 w-8", strokeWidth = 1.75 }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={strokeWidth}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <rect x="2" y="5.5" width="20" height="12" rx="3" />
+    <rect x="4.5" y="9" width="4" height="5" rx="1" />
+    <circle cx="15" cy="12" r="3.5" />
+    <circle cx="15" cy="12" r="1.2" />
+    <path d="M10.5 7.5H19" />
+    <path d="M6 17.5V20M18 17.5V20" />
+  </svg>
+);
 
 export const ICONS = {
-  "freightliner-parts": Truck, headlights: Lightbulb, "freightliner-headlights": Lightbulb, bumpers: Shield, fenders: Layers, fairings: Wind,
+  "freightliner-parts": Truck, headlights: HeadlightIcon, "freightliner-headlights": HeadlightIcon, bumpers: Shield, fenders: Layers, fairings: Wind,
   radiators: Thermometer, "cascadia-windshields": PanelTop, "engine-parts": Cog, transmission: Settings,
   "custom-hydraulic-hoses": Cable, "truck-bunks": BedDouble, tires: CircleDot, axles: Wrench,
 };

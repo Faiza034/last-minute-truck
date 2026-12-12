@@ -4,7 +4,17 @@ export const BUSINESS = {
   phoneTel: "+14372863777",
   whatsapp: "14372863777",
   address: "445 Winnipeg St, Regina, SK",
+  // Exact shop spot (the place marked on Google Maps)
+  lat: 50.471184,
+  lng: -104.591728,
+  mapLink: "https://maps.app.goo.gl/ZkhT3HWbAYF32Vsd9",
 };
+
+// Map links used by the "Visit or call" section
+const placeQuery = `${BUSINESS.lat},${BUSINESS.lng}`;
+export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(placeQuery)}&z=18&output=embed`;
+export const mapOpenUrl = BUSINESS.mapLink;
+export const mapDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(placeQuery)}`;
 
 // Category tree. Only "Freightliner parts" has sub-categories.
 // Cascadia windshields, Headlights, Tires and Axles are separate top-level categories.
@@ -44,7 +54,6 @@ export const WHY = [
  */
 export const PRODUCTS = [
   { id: "cascadia-headlight", title: "Freightliner Cascadia headlight assembly", category: "freightliner-headlights", fits: "Freightliner Cascadia", price: "", desc: "Replacement headlight assembly. Send us your truck’s year and side (left or right) and we’ll confirm the match." },
-  { id: "freightliner-headlight-bulb-kit", title: "Freightliner headlight bulb kit", category: "freightliner-headlights", fits: "Freightliner trucks", price: "", image: "/images/freightliner-headlight-bulb-kit.jpeg", desc: "Replacement bulbs for Freightliner headlights. Tell us your model and year to confirm the bulb type." },
   { id: "freightliner-chrome-bumper", title: "Freightliner front bumper", category: "bumpers", fits: "Freightliner trucks", price: "", desc: "Front bumper to replace a damaged one. Send a photo of your current bumper and your truck’s year." },
   { id: "freightliner-fender", title: "Freightliner fender", category: "fenders", fits: "Freightliner trucks", price: "", desc: "Replacement fender. Tell us the side and truck model." },
   { id: "freightliner-fairing", title: "Freightliner side fairing", category: "fairings", fits: "Freightliner trucks", price: "", desc: "Side fairing panel. Send the truck’s year and model and we’ll check availability." },

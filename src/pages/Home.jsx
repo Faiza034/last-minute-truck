@@ -5,6 +5,7 @@ import { btnSolid } from "../components/ui.js";
 import { CatIcon, Photo, Visual, photoFor } from "../components/Art.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import RequestForm from "../components/RequestForm.jsx";
+import Faqs from "../components/Faqs.jsx";
 
 const TRUST = [
   { Icon: Zap, title: "Fast shipping", text: "A down truck costs money every hour. We move quickly on every order." },
@@ -210,7 +211,19 @@ export default function Home() {
         </div>
       </section>
 
-      <RequestForm />
+      <Faqs />
+      {/* REQUEST A PART BUTTON */}
+      <section className="pb-16 text-center">
+        <p className="mb-4 font-display text-2xl font-bold">
+          Can’t find your part?
+        </p>
+        <Link
+          to="/contact"
+          className="inline-block rounded-sm bg-amber px-8 py-3 font-display text-2xl font-bold text-ink transition-colors hover:bg-amber2"
+        >
+          Request a part
+        </Link>
+      </section>
     </>
   );
 }

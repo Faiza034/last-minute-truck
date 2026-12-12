@@ -5,9 +5,11 @@ import {
   X,
   Search,
   Phone,
+  MapPin,
   Home,
   MessageCircle,
   ChevronDown,
+  Mail,
 } from "lucide-react";
 import { BUSINESS, TREE, waLink } from "../data.js";
 import { CatIcon } from "./Art.jsx";
@@ -240,6 +242,15 @@ export default function Layout() {
                 })}
               </ul>
             )}
+
+            {/* CONTACT US */}
+            <Link
+              to="/contact"
+              onClick={close}
+              className={`mt-1 ${row(pathname === "/contact")}`}
+            >
+              <Mail size={20} className="text-amber" /> Contact us
+            </Link>
           </nav>
 
           <div className="space-y-2 border-t border-white/10 p-4">
@@ -265,16 +276,72 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="bg-black py-7 text-sm text-steel">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5">
-          <span>© 2026 {BUSINESS.name}</span>
-          <span>{BUSINESS.address}</span>
-          <a
-            className="font-semibold hover:text-amber"
-            href={`tel:${BUSINESS.phoneTel}`}
-          >
-            {BUSINESS.phoneDisplay}
-          </a>
+            <footer className="border-t-2 border-amber bg-black text-sm text-steel">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Logo */}
+          <div>
+            <Link to="/" aria-label={`${BUSINESS.name} home`}>
+              <img
+                src={`${import.meta.env.BASE_URL}logo.jpg`}
+                alt={`${BUSINESS.name} logo`}
+                className="h-20 w-auto"
+              />
+            </Link>
+            <p className="mt-3 max-w-xs">
+              Heavy-duty truck &amp; trailer parts. Fast shipping, reliable
+              parts, on demand.
+            </p>
+          </div>
+
+          {/* Location */}
+          <div>
+            <h3 className="mb-3 font-display text-xl font-bold uppercase text-white">
+              Location
+            </h3>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS.address)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-2 hover:text-amber"
+            >
+              <MapPin size={18} className="mt-0.5 shrink-0 text-amber" />
+              {BUSINESS.address}
+            </a>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="mb-3 font-display text-xl font-bold uppercase text-white">
+              Contact
+            </h3>
+            <a
+              href={`tel:${BUSINESS.phoneTel}`}
+              className="flex items-center gap-2 font-semibold hover:text-amber"
+            >
+              <Phone size={18} className="text-amber" />
+              {BUSINESS.phoneDisplay}
+            </a>
+            <a
+              href={waLink("Hi, I need a part.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 flex items-center gap-2 hover:text-amber"
+            >
+              <MessageCircle size={18} className="text-amber" />
+              WhatsApp
+            </a>
+            <Link
+              to="/contact"
+              className="mt-2 flex items-center gap-2 hover:text-amber"
+            >
+              <Mail size={18} className="text-amber" />
+              Request a part
+            </Link>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 py-4 text-center text-xs">
+          © 2026 {BUSINESS.name}
         </div>
       </footer>
     </>
